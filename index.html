@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revisar, convertir y compartir documentos de oficina con Codex</title>
+<style>
+
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap');
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Montserrat', sans-serif; background: #f0f2f5; color: #333; }
+    .slide { width: 100%; max-width: 1024px; margin: 20px auto; background: #fff; border-radius: 20px; box-shadow: 0 8px 30px rgba(0,0,0,0.12); overflow: hidden; min-height: 500px; display: flex; flex-direction: column; }
+    .slide-header { background: #3d5a96; padding: 18px 30px; display: flex; align-items: center; justify-content: space-between; }
+    .slide-header h2 { color: #fff; font-size: 20px; font-weight: 700; }
+    .slide-header .num { color: rgba(255,255,255,0.6); font-size: 14px; }
+    .slide-body { padding: 30px; flex: 1; }
+    .slide-footer { background: #2e4575; padding: 10px 30px; display: flex; justify-content: space-between; color: rgba(255,255,255,0.7); font-size: 12px; }
+    .portada { min-height: 90vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; position: relative; overflow: hidden; }
+    .portada-bg { position: absolute; inset: 0; background: linear-gradient(135deg, #3d5a96 0%, #e8755c 50%, #d05a7e 100%); z-index: 0; }
+    .portada .franja1 { position: absolute; bottom: 0; left: 0; right: 0; height: 12px; background: #e8755c; z-index: 1; }
+    .portada .franja2 { position: absolute; top: 0; right: 0; width: 25%; height: 8%; background: #d05a7e; z-index: 1; }
+    .portada .franja3 { position: absolute; bottom: 0; left: 0; width: 10%; height: 18%; background: #d05a7e; z-index: 1; }
+    .portada .franja4 { position: absolute; bottom: 0; right: 0; width: 15%; height: 12%; background: #e8755c; z-index: 1; }
+    .portada-content { position: relative; z-index: 2; padding: 40px; }
+    .portada .campus { color: rgba(255,255,255,0.7); font-size: 13px; letter-spacing: 4px; font-weight: 700; margin-bottom: 40px; }
+    .portada h1 { color: #fff; font-size: 48px; font-weight: 900; line-height: 1.2; margin-bottom: 8px; text-shadow: 3px 3px 12px rgba(0,0,0,0.2); }
+    .portada h1 span { display: block; font-size: 32px; font-weight: 600; }
+    .portada .tema-label { color: rgba(255,255,255,0.85); font-size: 18px; margin-top: 50px; }
+    .portada .tema { color: #fff; font-size: 28px; font-weight: 700; margin-top: 8px; }
+    .portada .instituto { color: rgba(255,255,255,0.75); font-size: 15px; margin-top: 50px; }
+    .portada .fecha { color: rgba(255,255,255,0.55); font-size: 13px; margin-top: 10px; }
+    h3 { color: #3d5a96; font-size: 22px; margin-bottom: 20px; }
+    h4 { color: #3d5a96; font-size: 18px; margin-bottom: 12px; }
+    .block { background: #fdf4f0; border-left: 5px solid #e8755c; padding: 18px 20px; border-radius: 0 10px 10px 0; margin: 15px 0; }
+    .block-title { font-weight: 700; color: #e8755c; margin-bottom: 6px; }
+    .block-blue { background: #eff2f8; border-left: 5px solid #3d5a96; }
+    .block-blue .block-title { color: #3d5a96; }
+    .block-pink { background: #fdf0f4; border-left: 5px solid #d05a7e; }
+    .block-pink .block-title { color: #d05a7e; }
+    .block-vino { background: #fdf0f2; border-left: 5px solid #691b31; }
+    .block-vino .block-title { color: #691b31; }
+    ul, ol { padding-left: 22px; line-height: 2; }
+    li { margin-bottom: 4px; }
+    .columns { display: flex; gap: 30px; }
+    .columns > div { flex: 1; }
+    table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+    th, td { border: 1px solid #ddd; padding: 10px 14px; text-align: left; }
+    th { background: #3d5a96; color: #fff; }
+    tr:nth-child(even) { background: #f8f9fc; }
+    .tag { display: inline-block; background: #3d5a96; color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; margin-right: 6px; }
+    .center { text-align: center; }
+    .final { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 400px; text-align: center; }
+    .final h2 { color: #3d5a96; font-size: 32px; margin-bottom: 20px; }
+    .final p { color: #666; font-size: 18px; }
+    .nav-bar { max-width: 1024px; margin: 10px auto; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    .nav-bar button { background: #3d5a96; color: #fff; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 13px; transition: all 0.2s; }
+    .nav-bar button:hover { background: #e8755c; transform: translateY(-2px); }
+    .nav-bar button.activo { background: #d05a7e; }
+    .nav-controls { max-width: 1024px; margin: 10px auto; display: flex; gap: 10px; justify-content: center; }
+    .nav-controls button { background: #3d5a96; color: #fff; border: none; padding: 10px 28px; border-radius: 25px; cursor: pointer; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px; transition: all 0.2s; }
+    .nav-controls button:hover { background: #e8755c; transform: scale(1.05); }
+    .counter { max-width: 1024px; margin: 5px auto; text-align: center; font-size: 13px; color: #888; }
+    @media (max-width: 768px) {
+        .portada h1 { font-size: 32px; }
+        .portada h1 span { font-size: 24px; }
+        .portada .tema { font-size: 20px; }
+        .columns { flex-direction: column; }
+        .slide-body { padding: 20px; }
+        .slide-header h2 { font-size: 16px; }
+    }
+
+</style>
+</head>
+<body>
+
+<div class="nav-controls">
+    <button onclick="ant()">&#9664; Anterior</button>
+    <button onclick="sig()">Siguiente &#9654;</button>
+</div>
+<div class="counter" id="counter"></div>
+
+<div id="slides-container"></div>
+
+<script>
+const PORTADA = {"etiqueta":"Tema 3.4 — Unidad 3","tema":"Revisar, convertir y compartir<br>documentos de oficina con Codex","instituto":"Instituto de Capacitación para el Trabajo del Estado de Hidalgo"};
+const slides = [
+  {
+    "tipo": "portada"
+  },
+  {
+    "titulo": "Índice",
+    "num": "2 / 33",
+    "body": "<div class=\"columns\"><div><strong style=\"color:#3d5a96;\">1. Revisar</strong><br>- Comparar versiones<br>- Leer cambios<br>- Validar datos y fórmulas<br>- Revisar el formato</div><div><strong style=\"color:#3d5a96;\">2. Entregar y convertir</strong><br>- Preparar una copia<br>- Exportar Word y PowerPoint a PDF<br>- Comprobar cada página<br><br><strong style=\"color:#3d5a96;\">3. Proteger y mantener</strong><br>- Privacidad y permisos<br>- Respaldo y versiones<br>- Actividad y resumen</div></div>"
+  },
+  {
+    "titulo": "Objetivo de aprendizaje",
+    "num": "3 / 33",
+    "body": "<p>Al terminar podrás revisar las modificaciones de Codex en un documento o una hoja de cálculo, comprobar que los datos y el formato siguen siendo correctos y preparar una entrega responsable.</p><div class=\"block block-blue\"><div class=\"block-title\">Lo que sabrás hacer</div><p>Comparar versiones, validar cambios con ejemplos, detectar datos sensibles y guardar una versión final identificable.</p></div>"
+  },
+  {
+    "titulo": "Por qué revisar",
+    "num": "4 / 33",
+    "body": "<p>Un archivo puede parecer correcto y aun así contener cifras cambiadas, fórmulas rotas, texto omitido o formato desplazado. La revisión permite detectar esos problemas antes de usar o compartir el resultado.</p><div class=\"columns\"><div class=\"block\"><div class=\"block-title\">Riesgos</div><p>Perder contenido, alterar cálculos o exponer datos.</p></div><div class=\"block block-blue\"><div class=\"block-title\">Controles</div><p>Comparar versiones, comprobar ejemplos y abrir el archivo final.</p></div></div>"
+  },
+  {
+    "titulo": "Compara el original y la copia",
+    "num": "5 / 33",
+    "body": "<p>Codex puede resumir qué archivos modificó y qué cambió. La comparación exacta depende del formato y las herramientas disponibles.</p><ul><li>Confirma que el archivo de salida sea el esperado.</li><li>Revisa texto agregado, eliminado o reescrito.</li><li>Comprueba fórmulas, celdas, tablas e imágenes afectadas.</li><li>Pregunta por cambios que no entiendas antes de aceptarlos.</li></ul>"
+  },
+  {
+    "titulo": "Lee el resumen de cambios",
+    "num": "6 / 33",
+    "body": "<p>Usa la lista de cambios como guía, no como sustituto de abrir el documento.</p><div class=\"block block-blue\"><div class=\"block-title\">Preguntas para revisar</div><ul><li>¿Qué archivos, hojas o secciones cambiaron?</li><li>¿Coinciden con lo que pedí?</li><li>¿Qué contenido se eliminó o se movió?</li><li>¿Se modificó alguna fórmula o cifra?</li></ul></div>"
+  },
+  {
+    "titulo": "Comprueba los datos y las fórmulas",
+    "num": "7 / 33",
+    "body": "<p>Elige ejemplos cuyos resultados puedas verificar manualmente. En Excel, revisa valores de entrada, fórmulas, referencias y resultados en las hojas relacionadas.</p><table><tr><th>Prueba</th><th>Qué comprueba</th><th>Ejemplo</th></tr><tr><td>Resultado esperado</td><td>La fórmula solicitada</td><td>Subtotal + impuesto = total</td></tr><tr><td>Celda vacía</td><td>Cómo maneja datos faltantes</td><td>Dejar marcado como pendiente</td></tr><tr><td>Regresión</td><td>Que cálculos anteriores sigan igual</td><td>Comparar un periodo previo</td></tr></table>"
+  },
+  {
+    "titulo": "Pruebas para cada formato",
+    "num": "8 / 33",
+    "body": "<table><tr><th>Archivo</th><th>Verifica</th></tr><tr><td>.docx</td><td>Texto, tablas, imágenes, encabezados y saltos</td></tr><tr><td>.xlsx</td><td>Fórmulas, referencias, datos, filtros y gráficos</td></tr><tr><td>Google Docs</td><td>Contenido, ubicación y permisos de edición</td></tr><tr><td>Formato convertido</td><td>Que texto y diseño se conservaron</td></tr></table><p>Comprueba el archivo en la aplicación con la que se utilizará.</p>"
+  },
+  {
+    "titulo": "Guarda evidencia útil",
+    "num": "9 / 33",
+    "body": "<p>Registra lo necesario para repetir o corregir el trabajo.</p><ul><li>Nombre del archivo original y de la copia.</li><li>Instrucción que se usó.</li><li>Hojas o secciones modificadas.</li><li>Ejemplos comprobados y resultado.</li><li>Supuestos, datos pendientes y revisión humana.</li></ul>"
+  },
+  {
+    "titulo": "Pide una revisión enfocada",
+    "num": "10 / 33",
+    "body": "<p>Solicita a Codex una segunda revisión con criterios concretos.</p><div class=\"block block-blue\"><div class=\"block-title\">Ejemplo</div><p>«Revisa la copia de Inventario.xlsx. Comprueba que las fórmulas de valor total usen existencia × costo unitario, que las filas sin costo estén marcadas como pendientes y que no se hayan cambiado las otras columnas. Reporta hallazgos y celdas afectadas».</p></div><p>Confirma esos hallazgos tú antes de dar por terminado el archivo.</p>"
+  },
+  {
+    "titulo": "Prepara una entrega",
+    "num": "11 / 33",
+    "body": "<p>Compartir un archivo terminado significa guardar la versión correcta y dar acceso solo a quienes lo necesitan.</p><ul><li>Usa un nombre que identifique el contenido y la versión.</li><li>Incluye solo los archivos necesarios.</li><li>Abre la copia final y confirma que se vea y funcione.</li><li>Si usas un enlace, verifica destino y permisos.</li></ul>"
+  },
+  {
+    "titulo": "Pasos para entregar",
+    "num": "12 / 33",
+    "body": "<ol><li>Conserva el original y la copia editada.</li><li>Compara cambios importantes con las fuentes.</li><li>Abre el resultado en Word, Excel o la herramienta correspondiente.</li><li>Corrige errores y vuelve a revisar.</li><li>Guarda la versión aprobada con un nombre claro.</li><li>Comparte el archivo usando los permisos adecuados.</li></ol>"
+  },
+  {
+    "titulo": "Convertir documentos y presentaciones a PDF",
+    "num": "13 / 33",
+    "body": "<p>El PDF facilita la lectura y conserva una copia fija para compartir. Conserva también el archivo editable.</p><div class=\"columns\"><div class=\"block\"><div class=\"block-title\">Word</div><p>Abre la copia .docx y usa Archivo &gt; Guardar como o Exportar &gt; PDF. Elige la carpeta y revisa las opciones de páginas y comentarios.</p></div><div class=\"block block-blue\"><div class=\"block-title\">PowerPoint</div><p>Abre la copia .pptx y usa Archivo &gt; Exportar &gt; Crear PDF. Decide si exportar diapositivas, páginas de notas o documentos para entregar.</p></div></div><p>Codex puede preparar o automatizar una conversión por lotes si tiene acceso a la aplicación o herramienta necesaria. Pide que guarde los PDF aparte y registre los archivos que no pudo convertir.</p>"
+  },
+  {
+    "titulo": "Comprueba cada PDF exportado",
+    "num": "14 / 33",
+    "body": "<ul><li>Abre el PDF y confirma que todas las páginas o diapositivas estén incluidas.</li><li>Revisa cortes de página, tablas, imágenes, gráficos, tipografía y legibilidad.</li><li>Confirma el orden de las diapositivas y que no se hayan incluido páginas ocultas o notas por error.</li><li>Comprueba nombre, ubicación, enlaces y permisos del archivo.</li><li>Verifica que el PDF no exponga datos que debían permanecer en el archivo editable.</li></ul><div class=\"block block-blue\"><div class=\"block-title\">Recuerda</div><p>El PDF es una copia para lectura; los cambios posteriores deben hacerse en el archivo editable y exportarse de nuevo.</p></div>"
+  },
+  {
+    "titulo": "Checklist antes de compartir",
+    "num": "15 / 33",
+    "body": "<ul><li>¿Es el archivo y la versión correctos?</li><li>¿Los datos coinciden con la fuente?</li><li>¿Las fórmulas y referencias dan los resultados esperados?</li><li>¿Se conservan el formato, las tablas y las imágenes?</li><li>¿El archivo abre correctamente en la aplicación de destino?</li><li>¿El original y el resultado están guardados?</li></ul>"
+  },
+  {
+    "titulo": "Checklist después de compartir",
+    "num": "16 / 33",
+    "body": "<ul><li>Abre el enlace o archivo desde la perspectiva de quien lo recibirá.</li><li>Confirma que el destinatario pueda abrirlo, pero no tenga permisos innecesarios.</li><li>Comprueba que el contenido compartido sea la versión aprobada.</li><li>Si detectas un error, reemplaza o retira la copia según corresponda y avisa a quienes la recibieron.</li></ul>"
+  },
+  {
+    "titulo": "Datos y privacidad",
+    "num": "17 / 33",
+    "body": "<p>Incluye en la carpeta de trabajo solo los datos necesarios. Antes de compartir, revisa el contenido y los permisos.</p><ul><li>Quita contraseñas, claves y datos de clientes que no hagan falta.</li><li>Usa ejemplos ficticios para practicar.</li><li>Comprueba quién puede abrir o editar el archivo y el enlace.</li><li>Sigue las reglas de tu organización para datos confidenciales.</li></ul>"
+  },
+  {
+    "titulo": "Revisa costos y límites",
+    "num": "18 / 33",
+    "body": "<p>Las funciones disponibles y sus límites dependen de tu cuenta y configuración. Para controlar el trabajo:</p><ul><li>Empieza con una tarea concreta y una copia pequeña.</li><li>Pide un diagnóstico antes de procesar muchos archivos.</li><li>Revisa cualquier herramienta o conexión que solicite acceso a tus documentos.</li><li>Confirma el alcance antes de aplicar cambios repetidos.</li></ul>"
+  },
+  {
+    "titulo": "Qué revisar personalmente",
+    "num": "19 / 33",
+    "body": "<table><tr><th>Contenido</th><th>Apoyo de Codex</th><th>Validación humana</th></tr><tr><td>Datos</td><td>Localizar y organizar</td><td>Confirmar exactitud y vigencia</td></tr><tr><td>Fórmulas</td><td>Proponer y explicar</td><td>Verificar con cálculos conocidos</td></tr><tr><td>Redacción</td><td>Corregir y resumir</td><td>Confirmar significado y tono</td></tr><tr><td>Entrega</td><td>Preparar una copia</td><td>Aprobar contenido y permisos</td></tr></table>"
+  },
+  {
+    "titulo": "Seguridad al usar herramientas",
+    "num": "20 / 33",
+    "body": "<p>Concede acceso solo a las carpetas y servicios necesarios para la tarea. Lee qué puede consultar o modificar cada conexión antes de usarla.</p><div class=\"block block-pink\"><div class=\"block-title\">Señal de alerta</div><p>Una herramienta solicita archivos, permisos o datos que no tienen relación con la edición que pediste.</p></div><p>Si la superficie de Codex no puede editar directamente el formato, usa una copia compatible y valida la conversión.</p>"
+  },
+  {
+    "titulo": "Versiones y respaldo",
+    "num": "21 / 33",
+    "body": "<p>Conserva el archivo original hasta aprobar la copia modificada. Usa nombres que permitan distinguir versiones.</p><div class=\"block block-blue\"><div class=\"block-title\">Ejemplo</div><p>Informe_2026-11-29_original.docx<br>Informe_2026-11-29_revision1.docx<br>Informe_2026-11-29_aprobado.docx</p></div><p>Evita varios archivos llamados «final_final» sin fecha o descripción.</p>"
+  },
+  {
+    "titulo": "Qué hacer si algo falla",
+    "num": "22 / 33",
+    "body": "<table><tr><th>Problema</th><th>Respuesta</th></tr><tr><td>Se cambió otra sección</td><td>Compara con el original y vuelve a pedir el alcance preciso</td></tr><tr><td>Fórmula incorrecta</td><td>Restaura la copia y valida la regla con un ejemplo conocido</td></tr><tr><td>Formato desplazado</td><td>Abre el archivo, corrige y revisa las páginas afectadas</td></tr><tr><td>Faltan datos</td><td>Identifica la fuente y marca lo pendiente; no estimes</td></tr><tr><td>Archivo no abre</td><td>Vuelve a la copia original y solicita una salida compatible</td></tr></table>"
+  },
+  {
+    "titulo": "Caso: cifra incorrecta en un reporte",
+    "num": "23 / 33",
+    "body": "<div class=\"columns\"><div class=\"block\"><div class=\"block-title\">Situación</div><p>Una cifra del informe no coincide con la hoja de cálculo fuente.</p></div><div class=\"block block-blue\"><div class=\"block-title\">Qué hacer</div><p>Compara el dato y su periodo, corrige desde la fuente y vuelve a revisar tablas y conclusiones relacionadas.</p></div></div><p><strong>Prevención:</strong> especifica el archivo fuente y comprueba varias cifras antes de compartir.</p>"
+  },
+  {
+    "titulo": "Caso: diseño alterado al convertir",
+    "num": "24 / 33",
+    "body": "<div class=\"columns\"><div class=\"block\"><div class=\"block-title\">Situación</div><p>Al convertir un .doc antiguo, la tabla se partió y los encabezados cambiaron.</p></div><div class=\"block block-blue\"><div class=\"block-title\">Qué hacer</div><p>Compara la copia convertida con el original en Word. Ajusta el diseño y conserva el original hasta aprobar la versión nueva.</p></div></div><p><strong>Aprendizaje:</strong> una conversión necesita revisión visual.</p>"
+  },
+  {
+    "titulo": "Actividad",
+    "num": "25 / 33",
+    "body": "<p><strong>Meta:</strong> revisar una copia editada y documentar su entrega.</p><ol><li>Compara el original y la versión modificada.</li><li>Comprueba dos datos y, si aplica, una fórmula.</li><li>Abre el archivo y revisa su formato.</li><li>Comprueba que no haya datos sensibles innecesarios.</li><li>Prepara un nombre de versión y una nota de cambios.</li></ol><div class=\"block block-blue\"><div class=\"block-title\">Entregable</div><p>Archivo revisado, lista de comprobación y breve registro de cambios.</p></div>"
+  },
+  {
+    "titulo": "Rúbrica",
+    "num": "26 / 33",
+    "body": "<table><tr><th>Criterio</th><th>Peso</th><th>Qué se observa</th></tr><tr><td>Comparación</td><td>25%</td><td>Identifica cambios relevantes</td></tr><tr><td>Validación</td><td>30%</td><td>Comprueba datos, fórmulas o texto</td></tr><tr><td>Entrega</td><td>25%</td><td>Versión correcta y permisos adecuados</td></tr><tr><td>Registro</td><td>20%</td><td>Conserva evidencia y pendientes</td></tr></table>"
+  },
+  {
+    "titulo": "Resumen",
+    "num": "27 / 33",
+    "body": "<ul><li>Compara la copia con el original.</li><li>Valida cifras, fórmulas, texto y formato según el archivo.</li><li>Conserva una versión recuperable.</li><li>Revisa la privacidad y los permisos antes de compartir.</li><li>Aprueba personalmente el resultado final.</li></ul><div class=\"block block-blue\"><div class=\"block-title\">Idea clave</div><p>Una entrega responsable se basa en un archivo que abriste, comprobaste y aprobaste.</p></div>"
+  },
+  {
+    "titulo": "Autoevaluación",
+    "num": "28 / 33",
+    "body": "<ol><li>¿Qué información te da el resumen de cambios y qué debes revisar por tu cuenta?</li><li>¿Cómo comprobarías una fórmula en Excel?</li><li>¿Qué revisarías después de convertir un .doc a .docx?</li><li>¿Cómo decides los permisos de un enlace?</li><li>¿Qué copia conservarías para poder recuperar el original?</li></ol>"
+  },
+  {
+    "titulo": "Glosario",
+    "num": "29 / 33",
+    "body": "<table><tr><th>Término</th><th>Significado</th></tr><tr><td>Versión original</td><td>Archivo de referencia anterior a la edición</td></tr><tr><td>Copia editada</td><td>Archivo que contiene los cambios solicitados</td></tr><tr><td>Fórmula</td><td>Cálculo definido en una celda</td></tr><tr><td>Respaldo</td><td>Copia conservada para recuperar el trabajo</td></tr><tr><td>Permiso</td><td>Acción que una persona puede realizar sobre un archivo</td></tr></table>"
+  },
+  {
+    "titulo": "Recursos",
+    "num": "30 / 33",
+    "body": "<p>Consulta las instrucciones oficiales para exportar y revisar archivos. Los nombres de menú pueden variar ligeramente entre versiones de Office.</p><ul><li><a href=\"https://support.microsoft.com/en-gb/office/collab-files/save-or-convert-to-pdf-or-xps-in-office-desktop-apps\" target=\"_blank\" rel=\"noopener noreferrer\">Guardar o convertir archivos de Office a PDF</a></li><li><a href=\"https://support.microsoft.com/en-us/powerpoint/training/save-powerpoint-presentations-as-pdf-files\" target=\"_blank\" rel=\"noopener noreferrer\">Guardar presentaciones de PowerPoint como PDF</a></li><li><a href=\"https://help.openai.com/en/articles/20001605-creating-and-collaborating-on-slides-in-chatgpt\" target=\"_blank\" rel=\"noopener noreferrer\">Crear, revisar y exportar presentaciones con ChatGPT</a></li></ul><p>Abre cada PDF exportado y verifica el resultado antes de compartirlo.</p>"
+  },
+  {
+    "titulo": "Consejos",
+    "num": "31 / 33",
+    "body": "<ul><li>Revisa con tiempo antes de entregar.</li><li>Comprueba una muestra de los datos contra la fuente.</li><li>Abre el archivo final en la aplicación donde se utilizará.</li><li>Guarda el original, la copia aprobada y el registro de cambios.</li><li>Si aparece un error, corrígelo y vuelve a validar antes de compartir.</li></ul>"
+  },
+  {
+    "titulo": "Cierre",
+    "num": "32 / 33",
+    "body": "<div class=\"block block-blue\"><div class=\"block-title\">Idea para llevarte</div><p>Codex puede acelerar la edición; revisar el resultado protege tus datos y a quienes usarán el documento.</p></div><p>En la siguiente unidad aprenderás a convertir tareas frecuentes en instrucciones y agentes reutilizables.</p>"
+  },
+  {
+    "titulo": "Gracias por su atención",
+    "num": "33 / 33",
+    "body": "<div class=\"final\"><h2>¿Dudas o comentarios?</h2><p>Participa en el foro del tema</p><p>ICATHI 4.0 — Agentes de AI para la automatización del trabajo</p></div>"
+  }
+];
+
+let actual = 0;
+
+function renderSlide(i) {
+    const s = slides[i];
+    const c = document.getElementById('slides-container');
+    if (s.tipo === 'portada') {
+        c.innerHTML = '<div class="slide portada">' +
+            '<div class="portada-bg"></div>' +
+            '<div class="franja1"></div><div class="franja2"></div><div class="franja3"></div><div class="franja4"></div>' +
+            '<div class="portada-content">' +
+            '<div class="campus">CAMPUS VIRTUAL</div>' +
+            '<h1>Agentes de AI<span>para la automatización del trabajo</span></h1>' +
+            '<div class="tema-label">' + PORTADA.etiqueta + '</div>' +
+            '<div class="tema">' + PORTADA.tema + '</div>' +
+            '<div class="instituto">' + PORTADA.instituto + '</div>' +
+            '<div class="fecha">2026</div>' +
+            '</div></div>';
+    } else {
+        c.innerHTML = '<div class="slide">' +
+            '<div class="slide-header"><h2>' + s.titulo + '</h2><span class="num">' + s.num + '</span></div>' +
+            '<div class="slide-body">' + s.body + '</div>' +
+            '<div class="slide-footer"><span>ICATHI 4.0</span><span>' + s.num + '</span></div>' +
+            '</div>';
+    }
+    document.getElementById('counter').textContent = 'Diapositiva ' + (i + 1) + ' de ' + slides.length;
+    document.querySelectorAll('.nav-bar button').forEach((b, idx) => {
+        b.classList.toggle('activo', idx === i);
+    });
+}
+
+function sig() {
+    if (actual < slides.length - 1) { actual++; renderSlide(actual); }
+}
+function ant() {
+    if (actual > 0) { actual--; renderSlide(actual); }
+}
+
+// Nav bar
+document.addEventListener('DOMContentLoaded', () => {
+    const nav = document.createElement('div');
+    nav.className = 'nav-bar';
+    slides.forEach((_, i) => {
+        const b = document.createElement('button');
+        b.textContent = i + 1;
+        b.onclick = () => { actual = i; renderSlide(i); };
+        nav.appendChild(b);
+    });
+    document.body.insertBefore(nav, document.querySelector('.nav-controls'));
+    renderSlide(0);
+});
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
